@@ -1,1 +1,2 @@
-[[Tworzenie VM Proxmox]]
+- [[Tworzenie VM Proxmox]]
+- [[Usunięcie banneru subskrypcji]]
