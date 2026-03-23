@@ -1,5 +1,5 @@
 ### Usługi
-- Dokumentacja Proxmox
+- [[Dokumentacja Proxmox]]
 - Dokumentacja Gitea
 - Dokuemntacja Jenkins
 - Dokumentacja Artifactory
