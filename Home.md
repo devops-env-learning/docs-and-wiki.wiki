@@ -5,5 +5,7 @@
 - Dokuemntacja Jenkins
 - Dokumentacja Artifactory
 
+### Maszyny Wirutalne
+- [[Dokumentacja VM Ubuntu24]]
 ### Ansible
 - TODO
