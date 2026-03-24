@@ -2,7 +2,7 @@
 ### Usługi
 - [[Dokumentacja Proxmox]]
 - Dokumentacja Gitea
-- Dokuemntacja Jenkins
+- Dokumentacja Jenkins
 - Dokumentacja Artifactory
 
 ### Maszyny Wirutalne
