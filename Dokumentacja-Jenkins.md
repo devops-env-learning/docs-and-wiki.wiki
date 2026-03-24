@@ -9,4 +9,8 @@ Jenkins zostanie skonfigurowany na kontenerze LXC na VM Ubuntu 24. Następnie zo
   ```bash
   sudo lxc-start ubuntu24_jenkins && sudo lxc-attach ubuntu24_jenkins
   ```
+- Zainstalować wget, który jest wymagany w instrukcji instalacji Jenkinsa
+  ```bash
+  apt update && apt install wget -y
+  ```
 - Przejść instalację Jenkinsa na Ubuntu, najlepiej `Long Term Support release` https://www.jenkins.io/doc/book/installing/linux/#debianubuntu
