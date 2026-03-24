@@ -9,4 +9,4 @@ Jenkins zostanie skonfigurowany na kontenerze LXC na VM Ubuntu 24. Następnie zo
   ```bash
   sudo lxc-start ubuntu24_jenkins && sudo lxc-attach ubuntu24_jenkins
   ```
-- Przejść instalację Jenkinsa na Ubuntu https://www.jenkins.io/doc/book/installing/linux/#debianubuntu
+- Przejść instalację Jenkinsa na Ubuntu, najlepiej `Long Term Support release` https://www.jenkins.io/doc/book/installing/linux/#debianubuntu
