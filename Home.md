@@ -6,6 +6,6 @@
 - Dokumentacja Artifactory
 
 ### Maszyny Wirutalne
-- [[Dokumentacja VM Ubuntu24]]
+- [[Dokumentacja VM Ubuntu 24]]
 ### Ansible
 - TODO
