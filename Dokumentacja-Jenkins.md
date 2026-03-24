@@ -28,3 +28,6 @@ Jenkins zostanie skonfigurowany na kontenerze LXC na VM Ubuntu 24. Następnie zo
   ```bash
   tar -czf ubuntu24_jenkins.tar.gz *
   ```
+- Wejść na `https://192.168.80.128:8006` i zalogować się
+- Przejść do Datacenter -> pve -> local (pve)
+- Kliknąć w zakładkę `CT Templates` -> Upload i wrzucić kontener `ubuntu24_jenkins.tar.gz`
