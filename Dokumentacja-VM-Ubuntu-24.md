@@ -19,3 +19,25 @@ Czasami trzeba wymieniać się plikami pomiędzy hostem (np. Windowsem), a VM. W
   * Zaakceptuj klikając `OK`
 - Konfiguracja z poziomu VM
   * Uruchom VM
+  * W terminalu zainstaluj wymagane paczki
+    ```bash
+    sudo apt update
+    sudo apt install open-vm-tools open-vm-tools-desktop
+    ```
+  * Stwórz katalog, w którym będzie montowany shared folder
+    ```bash
+    sudo mkdir -p /mnt/hgfs
+    ```
+  * Ustaw w /etc/fstab automatyczne montowanie shared folderu przy starcie systemu, w tym celu otwórz plik w edytorze
+    ```bash
+    sudo nano /etc/fstab
+    ```
+  * Na koniec pliku doklej poniższą linię
+    ```bash
+    .host:/ /mnt/hgfs fuse.vmhgfs-fuse allow_other,defaults 0 0
+    ```
+  * Zrestartuj VM albo wykonaj komendę
+    ```bash
+    sudo systemctl daemon-reload
+    ```
+  * Powinien być dostępny shared folder w /mnt/hgfs i gotowy do wymiany plików z hostem
