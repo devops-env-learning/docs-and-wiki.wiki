@@ -42,9 +42,10 @@ Jenkins zostanie skonfigurowany na kontenerze LXC na VM Ubuntu 24. Następnie zo
   * **Odznaczyć** checkbox `Unprivileged container` 
   * Podać hasło (to będzie hasło do roota na kontenrze, niezależnie czy inny użytkownik na nim istnieje)
 - W zakładce template wybrać storage, na którym znajduje się spakowany kontener jenkinsa, np. `local`, oraz wybrać kontener jako template
-- W zakładce Disks wybrać storage, na którym będzie działać kontener, np. `local-lvm` i przydzielić mu miejsce, np. 25gb - lepiej dać mniej bo dołożyć zawsze można, a z ucinaniem miejsca jest problem
+- W zakładce Disks wybrać storage, na którym będzie działać kontener, np. `local-lvm` i przydzielić mu miejsce, np. 20gb - lepiej dać mniej bo dołożyć zawsze można, a z ucinaniem miejsca jest problem
 - W zakładce `CPU` dać np. 2 rdzenie
 - W zakładce `Memory` dać np. 2048 mb
 - W zakładce `Network` ustawić IPv4 static (przykładowa konfiguracja mojej sieci NAT na VMWare)
   * IPv4: 192.168.80.200/24
   * Gateway: 192.168.80.1
+- Resztę zakładek przeklikać
