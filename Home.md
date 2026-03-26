@@ -1,11 +1,13 @@
-## Dokumentacja
-### Usługi
+# Dokumentacja
+
+## Maszyny Wirutalne
+- [[Dokumentacja VM Ubuntu 24]]
+
+## Usługi
 - [[Dokumentacja Proxmox]]
 - Dokumentacja Gitea
 - [[Dokumentacja Jenkins]]
 - Dokumentacja Artifactory
 
-### Maszyny Wirutalne
-- [[Dokumentacja VM Ubuntu 24]]
-### Ansible
+## Ansible
 - TODO
