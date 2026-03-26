@@ -1,6 +1,7 @@
-## Założenia
+# Założenia
 Jenkins zostanie skonfigurowany na kontenerze LXC na VM Ubuntu 24. Następnie zostanie przygotowany pod użycie na Proxmoxie.
-## Setup
+
+# Setup
 - Komendy LXC wymagają uprawnień roota więc poniższe komendy (te z poziomu VM należy wykonywać jako root - `sudo su`)
 - Stworzyć kontener LXC ubuntu24_jenkins
   ```bash
@@ -31,3 +32,19 @@ Jenkins zostanie skonfigurowany na kontenerze LXC na VM Ubuntu 24. Następnie zo
 - Wejść na `https://192.168.80.128:8006` i zalogować się
 - Przejść do Datacenter -> pve -> local (pve)
 - Kliknąć w zakładkę `CT Templates` -> Upload i wrzucić kontener `ubuntu24_jenkins.tar.gz`
+
+# Tworzenie kontenera LXC z Jenkinsem na Proxmox
+- Przejść na stronę https://192.168.80.128:8006 i zalogować się na root
+- Kliknąć w `Create CT` w Proxmoxie w prawym górnym rogu strony
+- W zakładce `General`
+  * Node - dowolny numer 
+  * Hostname - np. jenkins
+  * **Odznaczyć** checkbox `Unprivileged container` 
+  * Podać hasło (to będzie hasło do roota na kontenrze, niezależnie czy inny użytkownik na nim istnieje)
+- W zakładce template wybrać storage, na którym znajduje się spakowany kontener jenkinsa, np. `local`, oraz wybrać kontener jako template
+- W zakładce Disks wybrać storage, na którym będzie działać kontener, np. `local-lvm` i przydzielić mu miejsce, np. 25gb - lepiej dać mniej bo dołożyć zawsze można, a z ucinaniem miejsca jest problem
+- W zakładce `CPU` dać np. 2 rdzenie
+- W zakładce `Memory` dać np. 2048 mb
+- W zakładce `Network` ustawić IPv4 static (przykładowa konfiguracja mojej sieci NAT na VMWare)
+  * IPv4: 192.168.80.200/24
+  * Gateway: 192.168.80.1
