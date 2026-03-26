@@ -83,4 +83,7 @@ Jenkins zostanie skonfigurowany na kontenerze LXC na VM Ubuntu 24. Następnie zo
   * Dark Theme
   * Locale
 - Kliknąć Install
-
+- Stwórz nowego użytkownika z prawami administratora
+- W kolejnym kroku pozostaw adres IP, taki jaki jest
+- Zaakceptuj i przejdź do Jenkinsa
+- Wejdź w ustawienia -> Appearance i ustaw checkbox `Ignore browser preference and force this language to all users`, upewnij się że jest ustawiony język angielski
