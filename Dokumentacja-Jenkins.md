@@ -47,6 +47,16 @@ Jenkins zostanie skonfigurowany na kontenerze LXC na VM Ubuntu 24. Następnie zo
 - W zakładce `Memory` dać np. 2048 mb
 - W zakładce `Network` ustawić IPv4 static (przykładowa konfiguracja mojej sieci NAT na VMWare)
   * IPv4: 192.168.80.200/24
-  * Gateway: 192.168.80.1
+  * Gateway: 192.168.80.2
 - Resztę zakładek przeklikać
-- Po stworzeniu kontenera, uruchomić kontener i przejść w przeglądarce na http://192.168.80.200:8080
+- Po stworzeniu kontenera, uruchomić kontener
+
+# Podstawowa konfiguracja
+- Przejść w przeglądarce na http://192.168.80.200:8080
+- Zgodnie z tym co wyświetla się na stronie podać hasło administratora, która znajduje się w kontenerze Jenkinsa
+  * Przejść z na Proxmox https://192.168.80.128:8006/
+  * W zakłądce `pve` znaleźc kontener Jenkinsa, kliknąć na niego i w zakładkę console
+  * Zalogować się do użytkownika root, podając hasło ustawione podczas konfiguracji kontenera
+  * Wykonać komendę `cat /var/lib/jenkins/secrets/initialAdminPassword`, skopiować hasło i wprowadzić je na stronie Jenkinsa
+
+
