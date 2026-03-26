@@ -58,5 +58,29 @@ Jenkins zostanie skonfigurowany na kontenerze LXC na VM Ubuntu 24. Następnie zo
   * W zakłądce `pve` znaleźc kontener Jenkinsa, kliknąć na niego i w zakładkę console
   * Zalogować się do użytkownika root, podając hasło ustawione podczas konfiguracji kontenera
   * Wykonać komendę `cat /var/lib/jenkins/secrets/initialAdminPassword`, skopiować hasło i wprowadzić je na stronie Jenkinsa
-
+- Wybrać customowy wybór wtyczek
+  * Dashboard view
+  * OWASP Markup Formatter
+  * Build Timeout
+  * Credentials Binding
+  * SSH Agent
+  * Timestamper
+  * Workspace Cleanup
+  * Ant
+  * Gradle
+  * Pipeline
+  * GitHub Branch Source
+  * Pipeline: GitHub Groovy Libraries
+  * Pipeline Graph View
+  * Copy Artifact
+  * Git
+  * Git Parameter
+  * GitHub
+  * SSH Build Agents
+  * Matrix Authorization Strategy
+  * Email Extension
+  * Mailer
+  * Dark Theme
+  * Locale
+- Kliknąć Install
 
