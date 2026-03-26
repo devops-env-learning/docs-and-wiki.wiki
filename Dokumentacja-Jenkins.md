@@ -49,4 +49,4 @@ Jenkins zostanie skonfigurowany na kontenerze LXC na VM Ubuntu 24. Następnie zo
   * IPv4: 192.168.80.200/24
   * Gateway: 192.168.80.1
 - Resztę zakładek przeklikać
-- Po stworzeniu kontenera, uruchomić kontener i przejść w przeglądarce na `http://192.168.80.200:8080`
+- Po stworzeniu kontenera, uruchomić kontener i przejść w przeglądarce na http://192.168.80.200:8080
