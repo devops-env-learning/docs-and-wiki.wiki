@@ -41,7 +41,7 @@
 ``` bash
 sudo apt install lxc lxc-templates -y
 ```
-- Docker
+- Docker -
 Przejść instalacje z instrukcji https://docs.docker.com/engine/install/ubuntu/ + dodanie użytkownika do grupy docker (żeby można było korzystać z komend docker bez użycia sudo) https://docs.docker.com/engine/install/linux-postinstall/
 ## Konfiguracja shared folderu pomiędzy hostem, a VM 
 Czasami trzeba wymieniać się plikami pomiędzy hostem (np. Windowsem), a VM. W tym celu można skonfigurować katalog, który będzie dostępny zarówno z poziomu hosta, jak i VM.
