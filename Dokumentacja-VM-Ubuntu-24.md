@@ -1,5 +1,40 @@
-## Instalacja VM Ubuntu 24 na VMWare Workstation PRO
-- TODO
+# Instalacja VM Ubuntu 24 na VMware Workstation PRO
+## Pobranie iso Ubuntu 24 desktop
+- Pobrać instalator Ubuntu 24 desktop ze strony [ubuntu](https://ubuntu.com/download/desktop)
+## Proces stworzenia maszyny Ubuntu 64-bit
+- Uruchomić VMWare Workstation PRO
+- Create a New Virtual Machine
+- Custom (advanced)
+- Workstation 25H2 or later
+- I will install the operating system later
+- Linux -> wybrać wersję Ubuntu 64-bit
+- Nadać nazwę, np. Ubuntu
+- Procesor, np. 1 cpu, 4 rdzeni
+- Pamięć, np. 8gb = 8192 MB
+- NAT network
+- LSI Logic (Recommanded)
+- SCSI (Recommended)
+- Create a new virtual disk
+- Maximum disk size (GB) - na start z 200GB + zaznaczyć opcję `Store virtual disk as a single file`
+- Zapisać dysk wirtualny (.vmdk) na w miare możliwosci szybkim dysku
+- W kolejnym kroku wybrać `Customize Hardware` wybrać `New CD/DVD (SATA)` i po prawej stronie wybrać `Use ISO image file` i wybrać wcześniej ściągnięty instalator .iso
+- Zapisać i uruchomić VM
+- Uruchomić VM
+## Proces instalacji Ubuntu
+- Podczas uruchamiania wybrać opcję `Try or install Ubuntu`
+- Po uruchomieniu maszyny powinno automatycznie pojawić się okno instalatora
+- Wybrać język, np. English
+- Przeklikać wszystko do okna, w którym wybrać należy `Install Ubuntu`
+- Interactive Installation
+- Default selection
+- Przeklikać do momentu, w którym należy wyvbrać `Erase disk and install Ubuntu`
+- W kolejnym oknie wpisz nazwę nowo tworzonego użytkownika i hasło
+- W kolejnym oknie wybierz strefe czasową
+- Install
+- Po instalacji wybierz `Restart now`
+- Jeśli podczas uruchamiania VM pojawi się komunikat `Please remove the installation medium and press Enter` to wciśnij `Enter`
+- Po wyłączeniu VM można odmontować .iso Ubuntu
+- PPM na nazwę VM -> `Settings` -> `CD/DVD (SATA)` i po prawej stronie wybrać `Use physical drive` albo całkowicie usunąć napęd, na dole `Remove`
 ## Instalacja podstawowego oprogramowania
 - LXC
 ``` bash
