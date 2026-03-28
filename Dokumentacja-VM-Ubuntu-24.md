@@ -36,6 +36,7 @@
 - Po wyłączeniu VM można odmontować .iso Ubuntu
 - PPM na nazwę VM -> `Settings` -> `CD/DVD (SATA)` i po prawej stronie wybrać `Use physical drive` albo całkowicie usunąć napęd, na dole `Remove`
 ## Instalacja podstawowego oprogramowania
+- Uruchomić terminal `CtrlL+Alt+T`
 - LXC
 ``` bash
 sudo apt install lxc lxc-templates -y
