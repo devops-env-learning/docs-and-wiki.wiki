@@ -7,7 +7,7 @@
 - [[Dokumentacja Proxmox]]
 - Dokumentacja Gitea
 - [[Dokumentacja Jenkins]]
-- Dokumentacja Artifactory
+- [[Dokumentacja Artifactory]]
 
 ## Ansible
 - TODO
