@@ -73,7 +73,7 @@ Artifactory zostanie skonfigurowane na kontenerze LXC na VM Ubuntu 24. Następni
 - W zakładce template wybrać storage, na którym znajduje się spakowany kontener Artifactory, np. `local`, oraz wybrać kontener jako template
 - W zakładce Disks wybrać storage, na którym będzie działać kontener, np. `local-lvm` i przydzielić mu miejsce, np. 50gb - lepiej dać mniej bo dołożyć zawsze można, a z ucinaniem miejsca jest problem
 - W zakładce `CPU` dać np. 2 rdzenie
-- W zakładce `Memory` dać np. 2048 mb
+- W zakładce `Memory` dać np. 4096 mb
 - W zakładce `Network` ustawić IPv4 static (przykładowa konfiguracja mojej sieci NAT na VMWare)
   * IPv4: 192.168.80.201/24
   * Gateway: 192.168.80.2
