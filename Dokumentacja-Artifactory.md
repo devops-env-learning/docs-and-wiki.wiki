@@ -36,12 +36,12 @@ Artifactory zostanie skonfigurowane na kontenerze LXC na VM Ubuntu 24. Następni
 - Ustawić podstawowy config w `/opt/jfrog/artifactory/var/etc/system.yaml` (usunąć obecny)
   ```bash
   shared:
-  database:
-    type: postgresql
-    driver: org.postgresql.Driver
-    url: "jdbc:postgresql://localhost:5432/artifactory"
-    username: artifactory
-    password: artipass
+    database:
+      type: postgresql
+      driver: org.postgresql.Driver
+      url: "jdbc:postgresql://localhost:5432/artifactory"
+      username: artifactory
+      password: artipass
   jfconnect:
     enabled: false
   ```
