@@ -30,3 +30,20 @@ tar -czf ubuntu24-ansible.tar.gz *
 - Wejść na `https://192.168.80.128:8006` i zalogować się
 - Przejść do Datacenter -> pve -> local (pve)
 - Kliknąć w zakładkę CT Templates -> Upload i wrzucić kontener `ubuntu24-ansible.tar.gz`
+# Tworzenie kontenera LXC na Proxmox
+- Przejść na stronę https://192.168.80.128:8006 i zalogować się na root
+- Kliknąć w `Create CT` w Proxmoxie w prawym górnym rogu strony
+- W zakładce `General`
+  * Node - dowolny numer 
+  * Hostname - np. ansible
+  * **Odznaczyć** checkbox `Unprivileged container` 
+  * Podać hasło (to będzie hasło do roota na kontenerze, niezależnie czy inny użytkownik na nim istnieje)
+- W zakładce template wybrać storage, na którym znajduje się spakowany kontener ubuntu24-ansible, np. `local`, oraz wybrać kontener jako template
+- W zakładce Disks wybrać storage, na którym będzie działać kontener, np. `local-lvm` i przydzielić mu miejsce, np. 40gb - lepiej dać mniej bo dołożyć zawsze można, a z ucinaniem miejsca jest problem
+- W zakładce `CPU` dać np. 2 rdzenie
+- W zakładce `Memory` dać np. 4096 mb
+- W zakładce `Network` ustawić IPv4 static (przykładowa konfiguracja mojej sieci NAT na VMWare)
+  * IPv4: 192.168.80.202/24
+  * Gateway: 192.168.80.2
+- Resztę zakładek przeklikać
+- Po stworzeniu kontenera, uruchomić kontener
