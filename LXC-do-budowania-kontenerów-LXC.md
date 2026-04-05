@@ -47,3 +47,4 @@ tar -czf ubuntu24-ansible.tar.gz *
   * Gateway: 192.168.80.2
 - Resztę zakładek przeklikać
 - Po stworzeniu kontenera, uruchomić kontener
+# Dodatkowa niezbędna konfiguracja
