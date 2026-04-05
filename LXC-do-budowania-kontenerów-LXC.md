@@ -29,4 +29,4 @@ tar -czf ubuntu24-ansible.tar.gz *
 ```
 - Wejść na `https://192.168.80.128:8006` i zalogować się
 - Przejść do Datacenter -> pve -> local (pve)
-- Kliknąć w zakładkę CT Templates -> Upload i wrzucić kontener ubuntu24-ansible.tar.gz
+- Kliknąć w zakładkę CT Templates -> Upload i wrzucić kontener `ubuntu24-ansible.tar.gz`
