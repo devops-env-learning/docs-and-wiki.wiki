@@ -1,3 +1,4 @@
 - [[Tworzenie VM Proxmox]]
 - [[Usunięcie banneru subskrypcji]]
 - [[Instalatory ISO Linuxów]]
+- [[Synchronizacja czasu]]
