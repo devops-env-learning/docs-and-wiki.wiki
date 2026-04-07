@@ -48,3 +48,77 @@ tar -czf ubuntu24-ansible.tar.gz *
 - Resztę zakładek przeklikać
 - Po stworzeniu kontenera, uruchomić kontener
 # Dodatkowa niezbędna konfiguracja
+- Przejść do config'u kontenera (numer odpowiada nadanemu ID kontenera podczas tworzenia)
+```bash
+nano nano /etc/pve/nodes/pve/lxc/102.conf
+```
+- Dorzucić na koniec pliku config, który umożliwi stawianie kontenera LXC na LXC
+```bash
+lxc.apparmor.allow_nesting: 1
+lxc.cgroup2.devices.allow: a
+lxc.cap.drop:
+lxc.apparmor.profile: unconfined
+lxc.mount.auto: proc:rw sys:rw cgroup:rw
+lxc.mount.entry: securityfs /sys/kernel/security securityfs defaults 0 0
+```
+- Uruchomić kontener
+- zalogować się na roota
+```bash
+sudo su
+```
+- Przy każdorazowym tworzenie kontenera LXC na tym kontenerze (np. w playbooku Ansible) należy utworzyć dla niego interfejs sieciowy
+```bash
+ip link add link eth0 macvlan0 type macvlan mode bridge
+ip link set macvlan0 up
+```
+- Stworzyć kontener
+```bash
+lxc-create -n ubuntu24-test -t download -- --dist ubuntu --release noble --arch amd64
+```
+- Przejść do configu nowostworzonego kontenera
+```bash
+vim /var/lib/lxc/ubuntu24-test/config
+```
+- Usunąć z configu
+```bash
+lxc.apparmor.profile = generated
+lxc.apparmor.allow_nesting = 1
+```
+- Usunąć również całą konfigurację sieciowa
+```bash
+# Network configuration
+lxc.net.0.type = veth
+lxc.net.0.link = lxcbr0
+lxc.net.0.flags = up
+```
+- Dodać konfig
+```bash
+lxc.apparmor.allow_incomplete = 1
+lxc.apparmor.profile = unconfined
+
+# Network configuration
+lxc.net.0.type = phys
+lxc.net.0.link = macvlan0
+lxc.net.0.flags = up
+```
+- Zedytować konfig netplanu kontenera przed jego uruchomieniem
+```bash
+vim /var/lib/lxc/inner/rootfs/etc/netplan/10-lxc.yaml
+```
+- Podmienić w całość
+```bash
+network:
+  version: 2
+  ethernets:
+    macvlan0:
+      addresses:
+        - 192.168.80.240/24
+      gateway4: 192.168.80.2
+      nameservers:
+        addresses: [8.8.8.8]
+```
+- Uruchomić kontener i podłączyć się pod terminal
+```bash
+lxc-start ubuntu24-test && lxc-attach ubuntu24-test
+```
+- Wykonać `apt update`, aby upewnić się, że sieć działa
