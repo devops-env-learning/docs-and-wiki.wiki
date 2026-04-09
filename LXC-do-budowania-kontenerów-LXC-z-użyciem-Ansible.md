@@ -146,7 +146,7 @@ lxc.apparmor.allow_nesting = 1
 lxc.apparmor.allow_incomplete = 1
 lxc.apparmor.profile = unconfined
 ```
-- Zedytować konfig netplanu kontenera przed jego uruchomieniem
+- Zedytować konfig netplanu kontenera przed jego uruchomieniem - lub nie edytować jeśli ip ma zostać nadane dynamicznie
 ```bash
 vim /var/lib/lxc/inner/rootfs/etc/netplan/10-lxc.yaml
 ```
