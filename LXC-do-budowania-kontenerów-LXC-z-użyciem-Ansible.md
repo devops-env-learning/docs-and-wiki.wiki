@@ -12,7 +12,7 @@ lxc-start ubuntu24-ansible && lxc-attach ubuntu24-ansible
 ```
 - Zainstalować wymagane pakiety
 ```bash
-apt update && apt install -y lxc lxc-templates sshpass ansible openssh-server iptables
+apt update && apt install -y lxc lxc-templates sshpass ansible openssh-server iptables dnsmasq
 ```
 - Zmienić hasło do użytkownika ubuntu
 ```bash
@@ -63,6 +63,23 @@ WantedBy=multi-user.target
 ```bash
 systemctl enable iptables-nat && systemctl start iptables-nat
 ```
+- Ustawić serwer DHCP dla sieci kontenerów lxcbr0
+```bash
+nano /etc/dnsmasq.d/lxcbr0.conf
+```
+- Wkleić
+```bash
+interface=lxcbr0
+bind-interfaces
+dhcp-range=10.0.3.100,10.0.3.200,12h
+dhcp-option=3,10.0.3.1
+dhcp-option=6,8.8.8.8
+```
+- Uruchomić usługę
+```bash
+systemctl start dnsmasq
+```
+- Teraz nowotworzone kontenery będą dostawać dynamicznie IP, jeśli nie zostanie ustawione statyczne w netplanie
 - Wyjść z kontenera komendą `exit` i wyłączyć kontener
 ```
 lxc-stop ubuntu24-ansible
