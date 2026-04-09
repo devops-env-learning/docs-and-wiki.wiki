@@ -18,6 +18,51 @@ apt update && apt install -y lxc lxc-templates sshpass ansible openssh-server ip
 ```bash
 passwd ubuntu
 ```
+- Dodać bridge lxcbr0, do którego będą podłączane tworzone na nim kontenery, utworzyć netplan
+```bash
+nano /etc/netplan/00-ansible.yaml
+```
+- Wkleić
+```bash
+network:
+  version: 2
+  renderer: networkd
+
+  bridges:
+    lxcbr0:
+      addresses:
+        - 10.0.3.1/24
+      interfaces: []
+      parameters:
+        stp: false
+        forward-delay: 0
+```
+- Ustawić ip forwarding
+```bash
+echo "net.ipv4.ip_forward=1" >> /etc/sysctl.conf
+```
+- Ustawienie NAT dla sieci lxcbr0 (udostępnienie internetu)
+- Utworzyć plik
+```bash
+nano /etc/systemd/system/iptables-nat.service
+```
+- Wkleić
+```bash
+[Unit]
+Description=Restore iptables NAT rules
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/sbin/iptables -t nat -A POSTROUTING -s 10.0.3.0/24 -o eth0 -j MASQUERADE
+
+[Install]
+WantedBy=multi-user.target
+```
+- Zapisać i enable'ować serwić i uruchomić
+```bash
+systemctl enable iptables-nat && systemctl start iptables-nat
+```
 - Wyjść z kontenera komendą `exit` i wyłączyć kontener
 ```
 lxc-stop ubuntu24-ansible
