@@ -12,7 +12,7 @@ lxc-start ubuntu24-ansible && lxc-attach ubuntu24-ansible
 ```
 - Zainstalować wymagane pakiety
 ```bash
-apt update && apt install -y lxc lxc-templates sshpass ansible openssh-server
+apt update && apt install -y lxc lxc-templates sshpass ansible openssh-server iptables
 ```
 - Zmienić hasło do użytkownika ubuntu
 ```bash
