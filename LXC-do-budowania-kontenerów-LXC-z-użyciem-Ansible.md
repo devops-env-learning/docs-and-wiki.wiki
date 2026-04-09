@@ -111,11 +111,6 @@ lxc.mount.entry: securityfs /sys/kernel/security securityfs defaults 0 0
 ```bash
 sudo su
 ```
-- Przy każdorazowym tworzenie kontenera LXC na tym kontenerze (np. w playbooku Ansible) należy utworzyć dla niego interfejs sieciowy
-```bash
-ip link add link eth0 macvlan0 type macvlan mode bridge
-ip link set macvlan0 up
-```
 - Stworzyć kontener
 ```bash
 lxc-create -n ubuntu24-test -t download -- --dist ubuntu --release noble --arch amd64
@@ -129,36 +124,24 @@ vim /var/lib/lxc/ubuntu24-test/config
 lxc.apparmor.profile = generated
 lxc.apparmor.allow_nesting = 1
 ```
-- Usunąć również całą konfigurację sieciowa
-```bash
-# Network configuration
-lxc.net.0.type = veth
-lxc.net.0.link = lxcbr0
-lxc.net.0.flags = up
-```
 - Dodać konfig
 ```bash
 lxc.apparmor.allow_incomplete = 1
 lxc.apparmor.profile = unconfined
-
-# Network configuration
-lxc.net.0.type = phys
-lxc.net.0.link = macvlan0
-lxc.net.0.flags = up
 ```
 - Zedytować konfig netplanu kontenera przed jego uruchomieniem
 ```bash
 vim /var/lib/lxc/inner/rootfs/etc/netplan/10-lxc.yaml
 ```
-- Podmienić w całość
+- Podmienić w całość (adres 10.0.3.10/24 przykładowy, może być np. 10.0.3.200/24)
 ```bash
 network:
   version: 2
   ethernets:
-    macvlan0:
+    eth0:
       addresses:
-        - 192.168.80.240/24
-      gateway4: 192.168.80.2
+        - 10.0.3.10/24
+      gateway4: 10.0.3.1
       nameservers:
         addresses: [8.8.8.8]
 ```
