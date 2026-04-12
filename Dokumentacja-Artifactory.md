@@ -81,3 +81,13 @@ Artifactory zostanie skonfigurowane na kontenerze LXC na VM Ubuntu 24. Następni
 - Po stworzeniu kontenera, uruchomić kontener
 
 # Podstawowa konfiguracja
+- W przeglądarce przejść na http://192.168.80.201:8081 i poczekać aż usługa w pełni się uruchomi
+- Zalogować się na defaultowego użytkownika admin:password
+- Po zalogowaniu się kliknąć w `Get Started`
+- Ustawić nowe hasło dla użytkownika admin
+- `Set Base URL` skipnąć
+- `Configure Default Proxy` skipnąć
+- `Create Repositories` wybrać repozytorium Generic - na początek, potem można dodać nowe, innego typu
+- W `Summary` kliknąć Finish
+- Teraz po lewej stonie w menu można przejść do utworzonego repozytorium i przyszłych artefaktów na nim -> `Artifactory` -> `Artifacts`
+- Defaultowe repozytorium nazywa się `generic-local`
