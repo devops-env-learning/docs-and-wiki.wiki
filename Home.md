@@ -8,7 +8,7 @@
 
 ## Usługi
 - [[Dokumentacja Proxmox]]
-- Dokumentacja Gitea
+- [[Dokumentacja Gitea]]
 - [[Dokumentacja Jenkins]]
 - [[Dokumentacja Artifactory]]
 
